@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Task Management System - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="auth-panel">
+            <h1>Task Management System</h1>
+            <p id="loginMessage" class="auth-message" role="status"></p>
+            <form id="loginForm" class="account-form">
+                <h2>Login</h2>
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" required autocomplete="username">
+                <label for="loginPassword">Password</label>
+                <div class="password-field">
+                    <input type="password" id="loginPassword" required autocomplete="current-password">
+                    <button type="button" class="password-visibility-toggle" data-password-toggle="loginPassword"
+                        aria-label="Show password" aria-controls="loginPassword" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path class="eye-outline" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle class="eye-pupil" cx="12" cy="12" r="3"></circle>
+                            <path class="eye-slash" d="m3 3 18 18"></path>
+                        </svg>
+                    </button>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <p><a href="admin.html">Admin login / first-time setup</a></p>
+        </section>
+    </main>
+    <script src="auth.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

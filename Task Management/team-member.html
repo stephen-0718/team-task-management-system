@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Tasks - Team Member</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>My Tasks</h1>
+            <div class="session-bar">
+                <span id="memberNameDisplay"></span>
+                <button type="button" onclick="logoutMember()">Logout</button>
+            </div>
+        </header>
+
+        <section class="dashboard">
+            <div class="card">
+                <h3>Assigned Tasks</h3>
+                <h2 id="memberTotal">0</h2>
+            </div>
+            <div class="card">
+                <h3>Pending</h3>
+                <h2 id="memberPending">0</h2>
+            </div>
+            <div class="card">
+                <h3>In Progress</h3>
+                <h2 id="memberProgress">0</h2>
+            </div>
+            <div class="card">
+                <h3>Completed</h3>
+                <h2 id="memberCompleted">0</h2>
+            </div>
+            <div class="card overdue-card">
+                <h3>Overdue</h3>
+                <h2 id="memberOverdue">0</h2>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <h3>My Task Completion</h3>
+            <div class="progress-bar">
+                <div id="memberProgressFill"></div>
+            </div>
+            <p id="memberProgressText">0% Completed</p>
+        </section>
+
+        <div class="task-controls">
+            <input type="text" id="memberSearchInput" placeholder="Search my tasks...">
+            <select id="memberStatusFilter">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+            </select>
+            <select id="memberSortTasks">
+                <option value="default">Default Order</option>
+                <option value="date">Due Date</option>
+                <option value="priority">Priority</option>
+                <option value="recent">Recently Added</option>
+            </select>
+            <button type="button" onclick="clearMemberFilters()">Reset Filters</button>
+        </div>
+
+        <section class="task-list">
+            <h2>Tasks Assigned to Me</h2>
+            <div id="memberTaskContainer">
+                <p>No tasks assigned yet</p>
+            </div>
+        </section>
+    </main>
+    <script src="auth.js"></script>
+    <script src="member.js"></script>
+</body>
+</html>

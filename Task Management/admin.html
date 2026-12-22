@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Panel - Task Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <section id="adminAuthScreen" class="auth-panel">
+            <h1>Admin Panel</h1>
+            <p id="adminAuthMessage" class="auth-message" role="status"></p>
+
+            <div id="firstAdminSetup">
+                <h2>Register the first Admin</h2>
+                <form id="firstAdminForm" class="account-form">
+                    <label for="adminDisplayName">Admin name</label>
+                    <input type="text" id="adminDisplayName" required autocomplete="name">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._\x2d]+" autocomplete="username">
+                    <label for="adminPassword">Password (at least 8 characters)</label>
+                    <div class="password-field">
+                        <input type="password" id="adminPassword" required minlength="8" autocomplete="new-password">
+                        <button type="button" class="password-visibility-toggle" data-password-toggle="adminPassword"
+                            aria-label="Show password" aria-controls="adminPassword" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path class="eye-outline" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                                <circle class="eye-pupil" cx="12" cy="12" r="3"></circle>
+                                <path class="eye-slash" d="m3 3 18 18"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="submit">Create Admin Account</button>
+                </form>
+            </div>
+
+            <form id="adminLoginForm" class="account-form" style="display: none;">
+                <h2>Admin Login</h2>
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" required autocomplete="username">
+                <label for="loginPassword">Password</label>
+                <div class="password-field">
+                    <input type="password" id="loginPassword" required autocomplete="current-password">
+                    <button type="button" class="password-visibility-toggle" data-password-toggle="loginPassword"
+                        aria-label="Show password" aria-controls="loginPassword" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path class="eye-outline" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                            <circle class="eye-pupil" cx="12" cy="12" r="3"></circle>
+                            <path class="eye-slash" d="m3 3 18 18"></path>
+                        </svg>
+                    </button>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <p><a href="index.html">Team Leader / Team Member login</a></p>
+        </section>
+
+        <section id="adminWorkspace" style="display: none;">
+            <header>
+                <h1>Admin Panel</h1>
+                <div class="session-bar">
+                    <span id="adminSessionName"></span>
+                    <button type="button" onclick="adminLogout()">Logout</button>
+                </div>
+            </header>
+
+            <section class="team-section">
+                <h2>Create Team Leader Account</h2>
+                <p id="teamLeaderMessage" class="auth-message" role="status"></p>
+                <form id="teamLeaderForm" class="account-form">
+                    <label for="teamLeaderName">Team Leader name</label>
+                    <input type="text" id="teamLeaderName" required autocomplete="name">
+                    <label for="teamLeaderUsername">Username</label>
+                    <input type="text" id="teamLeaderUsername" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._\x2d]+" autocomplete="off">
+                    <label for="teamLeaderPassword">Password (at least 8 characters)</label>
+                    <div class="password-field">
+                        <input type="password" id="teamLeaderPassword" required minlength="8" autocomplete="new-password">
+                        <button type="button" class="password-visibility-toggle" data-password-toggle="teamLeaderPassword"
+                            aria-label="Show password" aria-controls="teamLeaderPassword" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path class="eye-outline" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                                <circle class="eye-pupil" cx="12" cy="12" r="3"></circle>
+                                <path class="eye-slash" d="m3 3 18 18"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="submit">Create Team Leader Account</button>
+                </form>
+
+                <h2>Transfer Team Members</h2>
+                <p class="role-notice">Transfers the members, their login ownership, and assigned tasks to the new Team Leader.</p>
+                <p id="teamTransferMessage" class="auth-message" role="status"></p>
+                <form id="teamTransferForm" class="account-form">
+                    <label for="transferFromLeader">Resigning Team Leader</label>
+                    <select id="transferFromLeader" required></select>
+                    <label for="transferToLeader">New Team Leader</label>
+                    <select id="transferToLeader" required></select>
+                    <button type="submit">Transfer Members and Tasks</button>
+                </form>
+
+                <h3>Team Leaders</h3>
+                <div id="teamLeaderList"></div>
+            </section>
+            <p><a href="index.html">Open Task Manager login</a></p>
+        </section>
+    </main>
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

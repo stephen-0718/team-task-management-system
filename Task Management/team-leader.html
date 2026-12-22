@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<head>
+    <title>Team Leader Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Team Leader Dashboard</h1>
+            <div id="sessionBar" class="session-bar">
+                <span id="sessionName"></span>
+                <button id="themeToggle" type="button" onclick="toggleTheme()">Dark Mode</button>
+                <button type="button" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+<div class="dashboard">
+    <div class="card">
+        <h3>Total Task</h3>
+        <h2 id="totalCount">0</h2>
+    </div>
+    <div class="card">
+        <h3>Pending</h3>
+        <h2 id="pendingCount">0</h2>
+    </div>
+    <div class="card">
+        <h3>Progres</h3>
+        <h2 id="progressCount">0</h2>
+    </div>
+<div class="card">
+        <h3>Complete</h3>
+        <h2 id="completedCount">0</h2>
+    </div>
+    <div class="card overdue-card">
+        <h3>Overdue</h3>
+        <h2 id="overdueCount">0</h2>
+    </div>
+    <div class="card estimate-card">
+        <h3>Remaining Hours</h3>
+        <h2 id="remainingHours">0h</h2>
+    </div>
+
+</div>
+
+<div class="progress-section">
+    <h3>Task Completion Progress</h3>
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+    <p id="progressText">0% Completed</p>
+</div>
+        
+<!-- Search and Add Task -->
+<div class="task-controls">
+    
+<input type="text" id="searchInput" placeholder="Search tasks..." onkeyup="searchTasks()">
+<select id="statusFilter" onchange="searchTasks()">
+    <option value="All">All Tasks</option>
+    <option value="Pending">Pending</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Completed">Completed</option>
+</select>
+<select id="priorityFilter" onchange="searchTasks()">
+    <option value="All">All Priorities</option>
+    <option value="High">High Priority</option>
+    <option value="Medium">Medium Priority</option>
+    <option value="Low">Low Priority</option>
+</select>
+<select id="dueFilter" onchange="searchTasks()">
+    <option value="All">All Due Dates</option>
+    <option value="Overdue">Overdue</option>
+    <option value="Today">Due Today</option>
+    <option value="Upcoming">Next 7 Days</option>
+    <option value="NoDate">No Due Date</option>
+</select>
+    <button id="addTaskButton" onclick="showForm()">Add Task</button>
+    <button type="button" onclick="clearFilters()">Reset Filters</button>
+</div>
+<div class="task-actions">
+    <button id="exportCsvButton" type="button" onclick="exportTasks()">Export CSV</button>
+    <button id="backupButton" type="button" onclick="exportBackup()">Backup JSON</button>
+    <button id="clearCompletedButton" type="button" class="danger-action" onclick="clearCompletedTasks()">Clear Completed</button>
+</div>
+
+<!-- Add Task Form -->
+<div class="task-form" id="taskForm" style="display: none;">
+    <h2 id="taskFormTitle">Add New Task</h2>
+    <form id="taskFormElement">
+        <label>Task Title</label>
+        <input type="text" id="taskTitle">
+        <label>Description</label>
+        <textarea id="taskDescription"></textarea>
+        <label>Category</label>
+        <input type="text" id="taskCategory" placeholder="e.g. Development, Design, Marketing">
+        <label>Estimated hours</label>
+        <input type="number" id="taskEstimate" min="0" step="0.5" placeholder="0">
+        <label>Due Date</label>
+        <input type="date" id="taskDate">
+        <label>Repeat</label>
+        <select id="taskRecurrence">
+            <option value="None">Does not repeat</option>
+            <option value="Daily">Every day</option>
+            <option value="Weekly">Every week</option>
+            <option value="Monthly">Every month</option>
+        </select>
+        <label>Subtasks (one per line)</label>
+        <textarea id="taskSubtasks" placeholder="Write each subtask on a new line"></textarea>
+        <label>Assign to</label>
+        <select id="taskAssignee">
+            <option value="">Unassigned</option>
+        </select>
+        <label>Priority</label>
+        <select id="taskPriority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+        <label>Status</label>
+        <select id="taskStatus">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">Progress</option>
+            <option value="Completed" disabled>Completed by Team Member</option>
+        </select>
+        <button type="button" onclick="addTask()">Save Task</button>
+        <button type="button" onclick="hideForm()">Cancel</button>
+    </form>
+
+</div>
+        <!-- Task List -->
+<div class="task-list">
+    <h2>Team Tasks</h2>
+    <div id="taskContainer">
+        <p>No tasks available</p>
+    </div>
+</div>
+
+<div class="team-section" id="teamManagementSection">
+    <p id="teamMessage" class="auth-message" role="status"></p>
+
+    <div id="memberTeamSection" style="display: none;">
+        <h2>Team Members</h2>
+        <form id="memberForm" class="account-form" style="display: none;">
+            <label for="memberName">Team Member name</label>
+            <input type="text" id="memberName" required autocomplete="name">
+            <label for="memberRole">Role (optional)</label>
+            <input type="text" id="memberRole" autocomplete="organization-title">
+            <label for="memberUsername">Username</label>
+            <input type="text" id="memberUsername" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._\x2d]+" autocomplete="off">
+            <label for="memberPassword">Password (at least 8 characters)</label>
+            <div class="password-field">
+                <input type="password" id="memberPassword" required minlength="8" autocomplete="new-password">
+                <button type="button" class="password-visibility-toggle" data-password-toggle="memberPassword"
+                    aria-label="Show password" aria-controls="memberPassword" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path class="eye-outline" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                        <circle class="eye-pupil" cx="12" cy="12" r="3"></circle>
+                        <path class="eye-slash" d="m3 3 18 18"></path>
+                    </svg>
+                </button>
+            </div>
+            <button type="submit">Create Team Member Account</button>
+        </form>
+        <div id="memberList"></div>
+        <div id="workloadList" class="workload-list"></div>
+    </div>
+
+</div>
+    </div>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
